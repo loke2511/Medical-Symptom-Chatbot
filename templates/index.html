@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedBot — AI Medical Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="app-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">🏥</div>
+        <div>
+          <h2>MedBot</h2>
+          <span>AI Medical Assistant</span>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-content">
+      <div class="info-card">
+        <h4>🔬 How it works</h4>
+        <ol>
+          <li>Describe your symptoms</li>
+          <li>Answer follow-up questions</li>
+          <li>Get disease predictions</li>
+          <li>Review precautions</li>
+        </ol>
+      </div>
+      <div class="info-card warning-card">
+        <h4>⚠️ Disclaimer</h4>
+        <p>MedBot is a pre-screening tool only. It does <strong>not</strong> replace professional medical advice. Always consult a qualified doctor.</p>
+      </div>
+      <div class="detected-symptoms-panel" id="symptomsPanel" style="display:none;">
+        <h4>📋 Detected Symptoms</h4>
+        <div id="symptomTags"></div>
+      </div>
+      <button class="new-chat-btn" onclick="startNewChat()">+ New Chat</button>
+    </div>
+    <div class="sidebar-footer">
+      <p>Powered by Machine Learning</p>
+      <p>15 Diseases · 132 Symptoms</p>
+    </div>
+  </aside>
+
+  <!-- Main Chat Area -->
+  <main class="chat-main">
+    <header class="chat-header">
+      <div class="header-left">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <div class="bot-avatar-small">🤖</div>
+        <div>
+          <h3>MedBot</h3>
+          <span class="status-online">● Online</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" title="Reset chat" onclick="startNewChat()">🔄</button>
+      </div>
+    </header>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-icon">🏥</div>
+        <h2>Welcome to MedBot</h2>
+        <p>Your AI-powered medical assistant for 15 conditions. Describe your symptoms and I'll guide you to a possible diagnosis.</p>
+        <div class="quick-examples">
+          <p>Try saying:</p>
+          <button class="example-chip" onclick="sendExample('I have fever and headache')">I have fever and headache</button>
+          <button class="example-chip" onclick="sendExample('Feeling very tired and short of breath')">Feeling very tired and short of breath</button>
+          <button class="example-chip" onclick="sendExample('I have chest pain and dizziness')">I have chest pain and dizziness</button>
+          <button class="example-chip" onclick="sendExample('Cough, runny nose and sore throat')">Cough, runny nose and sore throat</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Typing Indicator -->
+    <div class="typing-indicator" id="typingIndicator" style="display:none;">
+      <div class="bot-avatar-tiny">🤖</div>
+      <div class="typing-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="chat-input-area">
+      <div class="quick-replies" id="quickReplies"></div>
+      <div class="input-row">
+        <textarea id="messageInput" placeholder="Describe your symptoms here..." rows="1" onkeydown="handleKeydown(event)" oninput="autoResize(this)"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/static/js/chat.js"></script>
+</body>
+</html>
